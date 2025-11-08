@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>htnml Events </title>
+</head>
+<body style="background-color: #414141; color: aliceblue;">
+    <h2>Amazing image</h2>
+    <div >
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.pexels.com/photos/3561339/pexels-photo-3561339.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="photoshop"></li>
+            <li><img width="200px" id="japan" src="https://images.pexels.com/photos/3532553/pexels-photo-3532553.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="river" src="https://images.pexels.com/photos/3532551/pexels-photo-3532551.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><img width="200px" id="owl" src="https://images.pexels.com/photos/3532552/pexels-photo-3532552.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt="" ></li>
+            <li><img width="200px" id="prayer" src="https://images.pexels.com/photos/2522671/pexels-photo-2522671.jpeg?auto=compress&cs=tinysrgb&w=1600&lazy=load" alt=""></li>
+            <li><a style="color: aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+   </div>
+</body>
+<script>
+    // document.getElementById('owl').onclick = function(){
+    //     alert("owl clicked")
+    // } -- this is not a optimal mthd
+
+    // document.getElementById('owl').addEventListener('click',function(){
+    //     console.log("this time owl is clicked more optimally")
+    // }, false) -- more optimal mthd and false is provided by default as well
+
+    // other mtds
+    // attachEvent()
+    // jQuery - on
+
+    // document.getElementById('owl').addEventListener('click',function(e){
+    //     console.log(e)
+    // }, false) 
+    // check comsole for knowing what inside the event e
+    
+    // e is a pointer object and their are many features
+    // type, timestamp, defaultPrevented
+    // target, toElement, srcElement, currentTarget,
+    // clientX, clientY, screenX, screenY
+    // altkey, ctrlkey, shiftkey, keyCode
+
+    // if it is false -- event bubbling
+    // if it is true -- event capturing
+
+    // comsider the case of two events for the image owl one from id 'images' and second one from id 'owl'
+
+    document.getElementById('images').addEventListener('click', function(e){
+        console.log("clicked inside the ul");
+    }, false)
+
+    document.getElementById('owl').addEventListener('click', function(e){
+        console.log("owl clicked");
+    }, false)
+
+    // event bubbling goes from bottom to top i.e first will be "owl clicked" and then "clicked inside the ul"
+    // event capturing goes from top to bottom i.e first will be "clicked inside the ul" and then "owl clicked"
+
+    // to stop event propogation i.e we need only "owl clicked" then we need to stop the propogation given by the code below
+    // document.getElementById('owl').addEventListener('click', function(e){
+    //     console.log("owl clicked");
+    //     e.stopPropagation()
+    // }, false)
+    
+    document.getElementById('google').addEventListener('click',(e) => {
+        e.preventDefault(); // it helps in preventing going to the link
+        e.stopPropagation();
+        console.log("google website per nhi jayenge abhi")
+    },false)
+   
+    
+    document.querySelector('#images').addEventListener('click', function(e){
+        console.log(e.target.tagName);
+        if (e.target.tagName === 'IMG') {
+            console.log(e.target.id);
+            let removeIt = e.target.parentNode
+            removeIt.remove()
+        }
+    
+        
+    })
+    
+    //removeIt.parentNode.removeChild(removeIt)
+</script>
+</html>

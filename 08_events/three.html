@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Chai aur Javascript</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+</body>
+<script>
+    const sayDate = function(str){
+        console.log(str, Date.now());
+    }
+    // created a system such that on clicking start the interval starts and repeats but on clicking stop it ends and stops
+    let strtinterval;
+    document.querySelector('#start').addEventListener('click', function(){
+        strtinterval = setInterval(sayDate,1000,"krishna")
+    })
+
+    document.querySelector('#stop').addEventListener('click', function(){
+        clearInterval(strtinterval)
+    }) 
+
+    // const intervalId = setInterval(sayDate, 1000, "krishna") // it also has third parameter
+
+    // clearInterval(intervalId) // stops this now
+</script>
+</html>

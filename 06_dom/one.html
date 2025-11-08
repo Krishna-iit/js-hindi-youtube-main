@@ -1,0 +1,83 @@
+<!-- DOM - DOCUMENT OBJECT MODEL -->
+<!-- DOM = Tree representation of a webpage.
+
+JavaScript can manipulate the DOM to change the structure, style, or content dynamically. -->
+for example
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Example</title>
+</head>
+<body>
+  <h1 id="title">Hello</h1>
+  <p class="msg">This is a paragraph.</p>
+</body>
+</html>
+
+The browser converts this into a DOM tree:
+
+Document
+ └── html
+     ├── head
+     │    └── title
+     └── body
+          ├── h1 (id="title")
+          └── p (class="msg")
+
+How JavaScript uses DOM
+
+<!-- // Access elements -->
+let heading = document.getElementById("title");
+let paragraph = document.querySelector(".msg");
+
+<!-- // Modify content -->
+heading.textContent = "Hello, DOM!";
+paragraph.style.color = "blue";
+
+<!-- // Add new element -->
+let newDiv = document.createElement("div");
+newDiv.textContent = "I was added using DOM!";
+document.body.appendChild(newDiv);
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    
+    <title>DOM learning</title>
+    <style>
+        .bg-black{
+            background-color: #212121;
+            color: #fff;
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <div >
+        <h1  id="title" class="heading">DOM learning on Chai aur code 
+            <span style="display: none;">test text</span>
+        </h1>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <h2>Lorem ipsum dolor sit.</h2>
+        <p>Lorem ipsum dolor sit amet.</p>
+        <input type="password" name="" id="">
+
+        <ul>
+            <li class="list-item">one</li>
+            <li class="list-item">two</li>
+            <li class="list-item">three</li>
+            <li class="list-item">four</li>
+        </ul>
+    </div>
+</body>
+</html>
